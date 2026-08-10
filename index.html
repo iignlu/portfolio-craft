@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Abdullah Alshehri — Portfolio, as a world you walk through</title>
+    <meta name="description"
+        content="A playable voxel portfolio. Walk through a rail yard, a project village and a trophy hall to read the work of Abdullah Alshehri — developer, React and Laravel, Abha, Saudi Arabia.">
+    <meta name="theme-color" content="#7EB4E8">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abdullah Alshehri — a portfolio you can walk through">
+    <meta property="og:description"
+        content="React & Laravel developer. Train operations tooling at Saudi Arabia Railways. Explore the work as a voxel world.">
+    <!-- Some scrapers will not resolve a relative path. Once this is on a
+         real domain, swap these two for the absolute URL. -->
+    <meta property="og:image" content="preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="A Minecraft-style world: a dirt road leading to a stone plaza with the name Abdullah Alshehri floating above it.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="preview.jpg">
+
+    <!-- a grass block, so there is nothing to download for the tab icon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237B5B3F'/%3E%3Crect width='16' height='6' fill='%235E9E3D'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%235E9E3D'/%3E%3Crect x='9' y='6' width='3' height='2' fill='%235E9E3D'/%3E%3Crect x='4' y='9' width='2' height='2' fill='%236A4E36'/%3E%3Crect x='11' y='11' width='2' height='2' fill='%236A4E36'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <canvas id="scene" aria-label="Explorable 3D portfolio world"></canvas>
+
+    <!-- ============ GATE ============ -->
+    <div id="gate">
+        <div class="gate-in">
+            <div class="gate-logo">
+                <span class="gl-a">ABDULLAH</span>
+                <span class="gl-b">ALSHEHRI</span>
+            </div>
+            <p class="gate-sub" data-k="hero.role">Developer</p>
+            <p class="gate-bio" data-k="hero.bio"></p>
+
+            <div class="gate-bar"><i id="load-bar"></i></div>
+            <p class="gate-load" id="load-text"><span data-k="ui.loading">Building the world</span>…</p>
+
+            <div class="gate-btns">
+                <button class="mc-btn big" id="play" type="button" data-k="ui.click">Click to play</button>
+                <button class="mc-btn ghost" id="read-instead" type="button" data-k="ui.skip">Read as a normal
+                    page</button>
+            </div>
+
+            <ul class="gate-keys">
+                <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-k="ui.move">Move</span></li>
+                <li><kbd>E</kbd><span data-k="ui.use">Read sign / open chest</span></li>
+                <li><kbd>1</kbd>–<kbd>6</kbd><span data-k="ui.warp">Travel to area</span></li>
+                <li><kbd>I</kbd><span data-k="ui.inventory">Inventory</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" aria-hidden="true">
+        <div id="crosshair"></div>
+
+        <div class="hud-top">
+            <div id="progress" class="pill">Explored 0/6</div>
+            <div class="pill mono"><span class="dot"></span><span id="clock">—</span> <small>Abha</small></div>
+        </div>
+
+        <div id="prompt"></div>
+
+        <div class="hud-bottom">
+            <div class="bars">
+                <div class="bar" id="hearts"></div>
+                <div class="bar right" id="hunger"></div>
+            </div>
+            <div id="hotbar"></div>
+            <div class="hud-coords"><span class="mono" id="coords">0 / 0 / 0</span></div>
+        </div>
+    </div>
+
+    <!-- ============ TOP-RIGHT CONTROLS ============ -->
+    <div id="tools">
+        <button class="tool" id="btn-lang" type="button" title="Language"><span id="lang-label">عربي</span></button>
+        <button class="tool" id="btn-inv" type="button" title="Inventory">▤</button>
+        <button class="tool" id="btn-time" type="button" title="Day / night">◐</button>
+        <button class="tool" id="btn-sound" type="button" title="Sound">♪ <small id="sound-state">on</small></button>
+        <button class="tool" id="btn-help" type="button" title="Controls">?</button>
+    </div>
+
+    <div id="help">
+        <b data-k="ui.controls">Controls</b>
+        <dl>
+            <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+            <dd data-k="ui.move">Move</dd>
+            <dt><kbd data-k="ui.mouse">Mouse</kbd></dt>
+            <dd data-k="ui.look">Look</dd>
+            <dt><kbd>Space</kbd></dt>
+            <dd data-k="ui.jump">Jump</dd>
+            <dt><kbd>Shift</kbd></dt>
+            <dd data-k="ui.sprint">Sprint</dd>
+            <dt><kbd>E</kbd></dt>
+            <dd data-k="ui.use">Read sign / open chest</dd>
+            <dt><kbd>1</kbd>–<kbd>6</kbd></dt>
+            <dd data-k="ui.warp">Travel to area</dd>
+            <dt><kbd>I</kbd></dt>
+            <dd data-k="ui.inventory">Inventory</dd>
+            <dt><kbd>L</kbd></dt>
+            <dd data-k="ui.lang">Language</dd>
+            <dt><kbd>T</kbd></dt>
+            <dd data-k="ui.time">Day / night</dd>
+            <dt><kbd>M</kbd></dt>
+            <dd data-k="ui.sound">Sound</dd>
+        </dl>
+    </div>
+
+    <!-- ============ TOASTS ============ -->
+    <div id="toasts" aria-live="polite"></div>
+
+    <!-- ============ READING PANEL ============ -->
+    <div id="panel" role="dialog" aria-modal="true">
+        <div class="sheet">
+            <button class="sheet-x" id="panel-close" type="button" aria-label="Close">✕</button>
+            <div id="panel-body"></div>
+            <p class="sheet-hint" data-k="ui.esc">Esc to close</p>
+        </div>
+    </div>
+
+    <!-- ============ INVENTORY (the whole site as text) ============ -->
+    <div id="inventory" role="dialog" aria-modal="true">
+        <div class="sheet wide">
+            <button class="sheet-x" id="inv-close" type="button" aria-label="Close">✕</button>
+            <header class="inv-head">
+                <h1 data-k="ui.inventory">Inventory</h1>
+                <p class="p-sub" data-k="ui.invHint">Everything on this site, as plain text</p>
+            </header>
+            <div id="inv-body"></div>
+        </div>
+    </div>
+
+    <!-- ============ TOUCH ============ -->
+    <div id="touch">
+        <div id="stick"><i id="stick-knob"></i></div>
+        <div class="touch-btns">
+            <button class="tbtn" id="btn-use" type="button">E</button>
+            <button class="tbtn" id="btn-jump" type="button">▲</button>
+        </div>
+    </div>
+
+    <noscript>
+        <div class="noscript">
+            <h1>Abdullah Alshehri — Developer</h1>
+            <p>This portfolio is a 3D world, so it needs JavaScript. The plain version:</p>
+            <p>I build web applications with React and Laravel. I spent my co-op at Saudi Arabia Railways building
+                internal tools and dashboards for train operations, and I hold a BSc in Computer Science from Jubail
+                Industrial College. Based in Abha, Saudi Arabia.</p>
+            <h2>Selected work</h2>
+            <ul>
+                <li><b>Train Operations App</b> — full-stack tracking of train trips, wagons and cargo, plus KPI
+                    dashboards. Built during my co-op at SAR.</li>
+                <li><b>Job Radar</b> — a bot that finds graduate software and data roles across Saudi Arabia and pushes
+                    them to Telegram. <a href="https://github.com/iignlu/job-radar">Source</a></li>
+                <li><b>Diabetic Retinopathy Detection</b> — an ML model flagging early signs in retinal images.
+                    <a href="https://github.com/iignlu/Graduation-Project">Source</a>
+                </li>
+                <li><b>BookFlow</b> — appointment booking with role-based auth and an admin dashboard.
+                    <a href="https://appbookflow.netlify.app/">Live</a>
+                </li>
+                <li><b>Portfolio v1</b> — <a href="https://alshehri-portfolio.netlify.app/">the first one</a></li>
+            </ul>
+            <h2>Contact</h2>
+            <p>
+                <a href="mailto:abd.alshehri.2004@gmail.com">abd.alshehri.2004@gmail.com</a> ·
+                <a href="https://www.linkedin.com/in/abdullah-alshehri-596658250/">LinkedIn</a> ·
+                <a href="https://github.com/iignlu/">GitHub</a> ·
+                <a href="https://aalshehri.site">aalshehri.site</a>
+            </p>
+        </div>
+    </noscript>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
