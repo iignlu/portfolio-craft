@@ -7,7 +7,7 @@
    panels are the content.
    ============================================================ */
 
-import { T, LINKS, PROJECTS, AWARDS, SKILLS, AREAS } from './content.js';
+import { T, LINKS, PROJECTS, AWARDS, EXPERIENCE, SKILLS, AREAS } from './content.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => {
@@ -211,7 +211,7 @@ export class UI {
                 body: `<p class="big">${esc(t('hero.bio'))}</p>
                        <p class="muted">${esc(t('ui.hint'))}</p>`,
                 actions: [
-                    { label: t('ui.resume'), href: LINKS.resume, dl: true },
+                    { label: t('ui.resume'), href: LINKS.resume },
                     { label: 'LinkedIn', href: LINKS.linkedin },
                     { label: 'GitHub', href: LINKS.github },
                 ],
@@ -223,20 +223,20 @@ export class UI {
                 icon: 'crafting_top',
                 title: t('about.label'),
                 sub: t('about.lead'),
-                body: `<p>${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p>
+                body: `<p>${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p><p>${esc(t('about.p3'))}</p>
                        <div class="rows">${SKILLS.map(s => `
                          <div class="row"><b>${esc(t(s.key))}</b><span>${esc(s.v)}</span></div>`).join('')}</div>`,
                 actions: [],
             };
         }
 
-        if (id === 'sar') {
+        const job = EXPERIENCE.find(x => x.id === id);
+        if (job) {
             return {
-                icon: 'rail',
-                title: t('path.org1'),
-                sub: t('path.r1') + ' · ' + t('path.d1'),
-                body: `<ul>${['path.b1', 'path.b2', 'path.b3', 'path.b4']
-                    .map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>`,
+                icon: job.icon,
+                title: t(job.org),
+                sub: [job.tag, job.role, job.date].map(t).join(' · '),
+                body: `<ul>${job.bullets.map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>`,
                 actions: [],
             };
         }
@@ -258,7 +258,7 @@ export class UI {
                 sub: t('contact.sub'),
                 body: `<div class="rows">
                     <div class="row"><b>Email</b><span class="copyable" data-copy="${esc(LINKS.email)}">${esc(LINKS.email)}</span></div>
-                    <div class="row"><b>Phone</b><span class="copyable" data-copy="${esc(LINKS.phone)}">${esc(LINKS.phone)}</span></div>
+                    <div class="row"><b>Phone</b><span class="copyable" dir="ltr" data-copy="${esc(LINKS.phone)}">${esc(LINKS.phone)}</span></div>
                     <div class="row"><b>${esc(t('path.loc'))}</b><span id="panel-clock">—</span></div>
                   </div>`,
                 actions: [
@@ -266,7 +266,7 @@ export class UI {
                     { label: 'LinkedIn', href: LINKS.linkedin },
                     { label: 'GitHub', href: LINKS.github },
                     { label: 'Discord', href: LINKS.discord },
-                    { label: t('ui.resume'), href: LINKS.resume, dl: true },
+                    { label: t('ui.resume'), href: LINKS.resume },
                 ],
             };
         }
@@ -276,7 +276,7 @@ export class UI {
             return {
                 icon: 'chest_front',
                 title: p[L].name,
-                sub: p.n + (p.featured ? ' · ' + t('work.featured') : ''),
+                sub: p.n + ' · ' + t(p.featured ? 'work.featured' : 'work.earlier'),
                 body: `<p class="big">${esc(p[L].desc)}</p>
                        <div class="chips">${p.chips[L].map(c => `<span>${esc(c)}</span>`).join('')}</div>`,
                 actions: p.url ? [{ label: t('ui.openLink'), href: p.url }] : [],
@@ -307,13 +307,13 @@ export class UI {
             <div class="p-head">
                 ${icon ? `<span class="p-ico" style="background-image:url(${icon})"></span>` : ''}
                 <div>
-                    <h2>${esc(c.title)}</h2>
+                    <h2 dir="auto">${esc(c.title)}</h2>
                     <p class="p-sub">${esc(c.sub)}</p>
                 </div>
             </div>
             <div class="p-body">${c.body}</div>
             ${c.actions.length ? `<div class="p-actions">${c.actions.map(a =>
-            `<a class="mc-btn" href="${esc(a.href)}"${a.dl ? ' download' : ' target="_blank" rel="noopener"'}>${esc(a.label)}</a>`
+            `<a class="mc-btn" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.label)}</a>`
         ).join('')}</div>` : ''}
         `;
 
@@ -359,48 +359,52 @@ export class UI {
               ${items}
             </section>`;
 
-        this.$invBody.innerHTML = `
-          ${rows(t('hero.title'), `
-            <p class="p-sub">${esc(t('hero.role'))} · ${esc(t('path.loc'))} · ${esc(t('hero.status'))}</p>
-            <p>${esc(t('hero.bio'))}</p>`)}
-
-          ${rows(t('about.label'), `
-            <p class="big">${esc(t('about.lead'))}</p>
-            <p>${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p>
-            <div class="rows">${SKILLS.map(s =>
-            `<div class="row"><b>${esc(t(s.key))}</b><span>${esc(s.v)}</span></div>`).join('')}</div>`)}
-
-          ${rows(t('work.title'), `<div class="inv-grid">${PROJECTS.map(p => `
+        const projects = (list) => `<div class="inv-grid">${list.map(p => `
               <article class="inv-card">
                 <b>${esc(p.n)} · ${esc(p[L].name)}</b>
                 <p>${esc(p[L].desc)}</p>
                 <div class="chips">${p.chips[L].map(c => `<span>${esc(c)}</span>`).join('')}</div>
                 ${p.url ? `<a class="mc-btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t('ui.openLink'))}</a>` : ''}
-              </article>`).join('')}</div>`)}
+              </article>`).join('')}</div>`;
+
+        this.$invBody.innerHTML = `
+          ${rows(t('hero.title'), `
+            <p class="p-sub">${esc(t('hero.role'))} · ${esc(t('path.loc'))}</p>
+            <p>${esc(t('hero.bio'))}</p>`)}
+
+          ${rows(t('about.label'), `
+            <p class="big">${esc(t('about.lead'))}</p>
+            <p>${esc(t('about.p1'))}</p><p>${esc(t('about.p2'))}</p><p>${esc(t('about.p3'))}</p>
+            <div class="rows">${SKILLS.map(s =>
+            `<div class="row"><b>${esc(t(s.key))}</b><span>${esc(s.v)}</span></div>`).join('')}</div>`)}
+
+          ${rows(t('work.label'), projects(PROJECTS.filter(p => p.featured)))}
+          ${rows(t('work.earlier'), projects(PROJECTS.filter(p => !p.featured)))}
 
           ${rows(t('path.title'), `
+            ${EXPERIENCE.map(x => `
             <div class="inv-card">
-              <b>${esc(t('path.org1'))}</b>
-              <p class="p-sub">${esc(t('path.r1'))} · ${esc(t('path.d1'))}</p>
-              <ul>${['path.b1', 'path.b2', 'path.b3', 'path.b4'].map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>
-            </div>
+              <b>${esc(t(x.org))}</b>
+              <p class="p-sub">${[x.tag, x.role, x.date].map(k => esc(t(k))).join(' · ')}</p>
+              <ul>${x.bullets.map(k => `<li>${esc(t(k))}</li>`).join('')}</ul>
+            </div>`).join('')}
             <div class="inv-card">
               <b>${esc(t('path.o2'))}</b>
               <p class="p-sub">${esc(t('path.col'))} · ${esc(t('path.d2'))}</p>
             </div>`)}
 
           ${rows(t('path.awards'), `<div class="inv-grid">${AWARDS.map(a => `
-              <article class="inv-card"><b>${esc(a[L].t)}</b><p class="p-sub">${esc(a[L].s)}</p></article>`).join('')}</div>`)}
+              <article class="inv-card"><b dir="auto">${esc(a[L].t)}</b><p class="p-sub">${esc(a[L].s)}</p></article>`).join('')}</div>`)}
 
           ${rows(t('contact.title'), `
             <p>${esc(t('contact.sub'))}</p>
             <div class="p-actions">
               <a class="mc-btn" href="mailto:${esc(LINKS.email)}">${esc(LINKS.email)}</a>
-              <a class="mc-btn" href="${esc(LINKS.phoneHref)}">${esc(LINKS.phone)}</a>
+              <a class="mc-btn" href="${esc(LINKS.phoneHref)}"><bdi dir="ltr">${esc(LINKS.phone)}</bdi></a>
               <a class="mc-btn" href="${esc(LINKS.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
               <a class="mc-btn" href="${esc(LINKS.github)}" target="_blank" rel="noopener">GitHub</a>
               <a class="mc-btn" href="${esc(LINKS.discord)}" target="_blank" rel="noopener">Discord</a>
-              <a class="mc-btn" href="${esc(LINKS.resume)}" download>${esc(t('ui.resume'))}</a>
+              <a class="mc-btn" href="${esc(LINKS.resume)}" target="_blank" rel="noopener">${esc(t('ui.resume'))}</a>
             </div>`)}
         `;
     }
@@ -420,7 +424,7 @@ export class UI {
         }
     }
 
-    /* ---------- Abha local time, same as the original site ---------- */
+    /* ---------- Saudi local time, same as the original site ---------- */
     tickClock() {
         let s;
         try {

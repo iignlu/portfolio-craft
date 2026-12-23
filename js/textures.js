@@ -399,12 +399,13 @@ export function makeTextTexture(THREE, lines, opts = {}) {
 
     if (o.bg !== 'rgba(0,0,0,0)') { x.fillStyle = o.bg; x.fillRect(0, 0, o.w, h); }
     x.textBaseline = 'middle';
-    x.direction = o.rtl ? 'rtl' : 'ltr';
 
     let y = o.pad;
     for (const row of rows) {
         const st = row.style || {};
         x.font = `${st.weight || o.weight} ${row.size}px ${family}`;
+        // a Latin-only row stays LTR on an Arabic board, or "C++" reads "++C"
+        x.direction = o.rtl && /[\u0600-\u06FF]/.test(row.t) ? 'rtl' : 'ltr';
         const align = st.align || o.align;
         x.textAlign = align;
         const px = align === 'center' ? o.w / 2 : (align === 'right' ? o.w - o.pad : o.pad);
