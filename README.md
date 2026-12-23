@@ -3,8 +3,9 @@
 My portfolio, except you walk through it.
 
 It is a first-person voxel world. The work is not listed on a page — it is
-built into the map. The co-op at Saudi Arabia Railways is a station with a
-train parked at the platform. Each project is a plot in a village with a
+built into the map. You walk under the NextEra gate — the current job — to
+reach the Saudi Arabia Railways co-op, a station with a train parked at the
+platform. Each project is a plot in a village with a
 chest in front of it. The certificates sit on pedestals in a hall under a
 beacon. Contact is a portal at the end of the road.
 
@@ -39,11 +40,11 @@ the world is in there — nothing is hidden behind having to find it.
 ## The map
 
 ```
-                    Rail Yard  (co-op + degree)
+                    Rail Yard  (NextEra, SAR co-op, degree)
                          |
    Workshop  ---------  Spawn  ---------  Project Village
-   (about, stack)         |                (8 projects)
-                    Trophy Hall  (certificates)
+   (about, stack)         |                (10 projects)
+                    Trophy Hall  (awards, certificates)
                          |
                    Contact Portal
 ```
@@ -120,6 +121,6 @@ Content is my own, carried over from [aalshehri.site](https://aalshehri.site).
 Not affiliated with or endorsed by Mojang or Microsoft; this is a homage
 built from scratch, with no Minecraft assets used.
 
-Abdullah Alshehri — Abha, Saudi Arabia
+Abdullah Alshehri — Software Engineer, Saudi Arabia
 [LinkedIn](https://www.linkedin.com/in/abdullah-alshehri-596658250/) ·
 [GitHub](https://github.com/iignlu/)

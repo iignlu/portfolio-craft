@@ -1,10 +1,10 @@
 /* ============================================================
    CONTENT — every word in the world, EN + AR.
 
-   Ported verbatim from the original portfolio (aalshehri.site).
-   Wording is deliberately unchanged; only the presentation is new.
-   Where the old site's HTML and its JS dictionary disagreed, the
-   dictionary wins — that is what actually rendered in the browser.
+   Facts come from aalshehri.site and the CV it links to; nothing
+   here should claim more than those do. The world, the plain page
+   and the inventory all read from this file. The one other copy is
+   the <noscript> block in index.html — keep it in step.
    ============================================================ */
 
 export const LINKS = {
@@ -15,7 +15,7 @@ export const LINKS = {
     github: 'https://github.com/iignlu/',
     discord: 'https://discordapp.com/users/iignlu',
     site: 'https://aalshehri.site',
-    resume: 'Abdullah_AlshehriCV.pdf',
+    resume: 'https://aalshehri.site/Abdullah_Alshehri_CV.pdf',
 };
 
 /* Areas are also the hotbar slots, in order.
@@ -28,56 +28,84 @@ export const AREAS = [
     // centrepiece with the name floating over it
     { id: 'spawn', block: 'grass_top', at: [0, 0], warp: [0, 20], look: 0 },
     { id: 'about', block: 'crafting_top', at: [-38, 0], warp: [-27, 0], look: Math.PI * 0.5 },
-    { id: 'work', block: 'chest_front', at: [38, 0], warp: [15, 0], look: -Math.PI * 0.5 },
-    { id: 'path', block: 'rail', at: [0, -40], warp: [0, -28], look: 0 },
+    { id: 'work', block: 'chest_front', at: [45, 0], warp: [15, 0], look: -Math.PI * 0.5 },
+    { id: 'path', block: 'rail', at: [0, -27], warp: [0, -14], look: 0 },
     { id: 'awards', block: 'gold_block', at: [0, 41], warp: [0, 28], look: Math.PI },
     { id: 'contact', block: 'portal', at: [0, 64], warp: [0, 50], look: Math.PI },
 ];
 
-/* Projects, in the order they appear along the village road.
+/* Projects, in the order they appear along the village road. The
+   featured ones are the selected work and get the plots nearest spawn;
+   the rest follow as earlier work.
    `theme` drives which blocks the plot is built from. */
 export const PROJECTS = [
     {
-        id: 'p1', n: '01', theme: 'rail', featured: true,
+        id: 'p1', n: '01', theme: 'router', featured: true,
+        chips: { en: ['Python', 'NLP', 'OpenAI API', 'Private project'], ar: ['Python', 'NLP', 'OpenAI API', 'مشروع خاص'] },
+        url: null,
+        en: {
+            name: 'Harf',
+            desc: 'A routing layer that reads each Arabic customer request, works out what is being asked, and sends it down the most cost-effective safe path: an approved answer, a lightweight model or a large one. It cut cost by 36% at near-identical quality — 4.92 vs 4.94 out of 5, measured on 183 questions. 1st place at Venture X 26, where I was Team Lead.',
+        },
+        ar: {
+            name: 'حَرف',
+            desc: 'طبقة توجيه تقرأ كل طلب عربي من العملاء، وتحدّد المطلوب فعلًا، وترسله إلى المسار الآمن الأوفر: إجابة معتمدة أو نموذج خفيف أو نموذج كبير. خفّضت التكلفة 36% بجودة شبه مطابقة — 4.92 مقابل 4.94 من 5، قياسًا على 183 سؤالًا. المركز الأول في Venture X 26، وكنت قائد الفريق.',
+        },
+    },
+    {
+        id: 'p2', n: '02', theme: 'speech', featured: true,
+        chips: { en: ['Live site', 'Private project'], ar: ['موقع حي', 'مشروع خاص'] },
+        url: 'https://lughati.site',
+        en: {
+            name: 'Lughati',
+            desc: 'A free platform for learning English, French and Spanish, with an Arabic interface. The site is live; the code is private.',
+        },
+        ar: {
+            name: 'لُغتي',
+            desc: 'منصة مجانية لتعلّم الإنجليزية والفرنسية والإسبانية بواجهة عربية. الموقع يعمل الآن، والكود خاص.',
+        },
+    },
+    {
+        id: 'p3', n: '03', theme: 'redstone', featured: true,
+        chips: { en: ['Python', 'GitHub Actions', 'Public repo'], ar: ['Python', 'GitHub Actions', 'مستودع عام'] },
+        url: 'https://github.com/iignlu/job-radar',
+        en: {
+            name: 'Job Radar',
+            desc: 'A bot that finds software and data roles for new graduates in Saudi Arabia and pushes each one to Telegram with an apply link. Every posting passes through seven filter layers. Runs free on GitHub Actions.',
+        },
+        ar: {
+            name: 'رادار الوظائف',
+            desc: 'بوت يرصد وظائف البرمجة والبيانات لحديثي التخرّج في السعودية ويرسل كل وظيفة إلى تلقرام مع رابط التقديم. يمرّ كل إعلان بسبع طبقات فلترة، ويعمل مجانًا على GitHub Actions.',
+        },
+    },
+    {
+        id: 'p4', n: '04', theme: 'lab', featured: true,
+        chips: { en: ['Python', 'PyTorch', 'Flask'], ar: ['Python', 'PyTorch', 'Flask'] },
+        url: 'https://github.com/iignlu/Graduation-Project',
+        en: {
+            name: 'Diabetic Retinopathy Grading',
+            desc: 'My graduation project, built in a team of four: a Swin Transformer V2 model that grades diabetic retinopathy from retinal images. A research project, not a medical device.',
+        },
+        ar: {
+            name: 'تصنيف اعتلال الشبكية السكري',
+            desc: 'مشروع تخرّجي ضمن فريق من أربعة: نموذج Swin Transformer V2 يصنّف درجة اعتلال الشبكية السكري من صور الشبكية. مشروع بحثي وليس جهازًا طبيًا.',
+        },
+    },
+    {
+        id: 'p5', n: '05', theme: 'rail',
         chips: { en: ['React', 'Laravel', 'Internal system'], ar: ['React', 'Laravel', 'نظام داخلي'] },
         url: null,
         en: {
             name: 'Train Operations App',
-            desc: 'Full-stack app for tracking train trips, wagons and cargo — data entry workflows plus KPI dashboards. Built during my co-op at SAR.',
+            desc: 'A web app for tracking train trips, wagons and cargo — data entry workflows plus KPI dashboards. Built during my co-op at SAR.',
         },
         ar: {
             name: 'تطبيق عمليات القطارات',
-            desc: 'تطبيق متكامل لتتبّع رحلات القطارات والعربات والشحنات — إجراءات إدخال بيانات ولوحات مؤشرات أداء. بُني خلال تدريبي في سار.',
+            desc: 'تطبيق ويب لتتبّع رحلات القطارات والعربات والشحنات — إجراءات إدخال بيانات ولوحات مؤشرات أداء. بُني خلال تدريبي في سار.',
         },
     },
     {
-        id: 'p2', n: '02', theme: 'redstone',
-        chips: { en: ['Python', 'Automation'], ar: ['Python', 'أتمتة'] },
-        url: 'https://github.com/iignlu/job-radar',
-        en: {
-            name: 'Job Radar',
-            desc: 'A bot that finds graduate software and data roles across Saudi Arabia and pushes each one to Telegram with an apply link. Bilingual filtering, zero dependencies, runs free on GitHub Actions.',
-        },
-        ar: {
-            name: 'رادار الوظائف',
-            desc: 'بوت يرصد وظائف البرمجة والبيانات المناسبة لحديثي التخرّج في السعودية ويرسل كل وظيفة إلى تلقرام مع رابط التقديم. فلترة ثنائية اللغة، بدون أي اعتماديات، ويعمل مجانًا على GitHub Actions.',
-        },
-    },
-    {
-        id: 'p3', n: '03', theme: 'lab',
-        chips: { en: ['Python', 'PyTorch', 'Flask'], ar: ['Python', 'PyTorch', 'Flask'] },
-        url: 'https://github.com/iignlu/Graduation-Project',
-        en: {
-            name: 'Diabetic Retinopathy Detection',
-            desc: 'A machine-learning model that analyses retinal images to flag early signs of diabetic retinopathy. Four-person capstone project, built with Swin Transformer V2.',
-        },
-        ar: {
-            name: 'الكشف عن اعتلال الشبكية السكري',
-            desc: 'نموذج تعلّم آلي يحلّل صور الشبكية لرصد العلامات المبكرة لاعتلال الشبكية السكري. مشروع تخرّج جماعي من أربعة أفراد، مبني على Swin Transformer V2.',
-        },
-    },
-    {
-        id: 'p4', n: '04', theme: 'book',
+        id: 'p6', n: '06', theme: 'book',
         chips: { en: ['React', 'TypeScript', 'Supabase'], ar: ['React', 'TypeScript', 'Supabase'] },
         url: 'https://appbookflow.netlify.app/',
         en: {
@@ -90,20 +118,20 @@ export const PROJECTS = [
         },
     },
     {
-        id: 'p5', n: '05', theme: 'design',
+        id: 'p7', n: '07', theme: 'design',
         chips: { en: ['Figma', 'UI/UX'], ar: ['Figma', 'UI/UX'] },
         url: 'https://www.figma.com/proto/HelFDeirEXoyU8EMXwmTDv/Portfolio?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed&t=w2T3VpTPYyWc4i8H-1',
         en: {
             name: 'Portfolio UI Design',
-            desc: 'The Figma prototype I designed before building this site — my first end-to-end design-to-code project.',
+            desc: 'The Figma prototype I designed before building aalshehri.site — my first end-to-end design-to-code project.',
         },
         ar: {
             name: 'تصميم واجهة البورتفوليو',
-            desc: 'النموذج الأولي في Figma الذي صمّمته قبل بناء هذا الموقع — أول مشروع لي من التصميم حتى الكود.',
+            desc: 'النموذج الأولي في Figma الذي صمّمته قبل بناء aalshehri.site — أول مشروع لي من التصميم حتى الكود.',
         },
     },
     {
-        id: 'p6', n: '06', theme: 'farm',
+        id: 'p8', n: '08', theme: 'farm',
         chips: { en: ['Figma', 'IoT'], ar: ['Figma', 'IoT'] },
         url: 'https://www.figma.com/proto/iD14fiTcvIa8p8SMMcsFm0/Plant-Watering?node-id=1-1810&p=f&t=OsQGeEC3eX3hdjmR-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A28',
         en: {
@@ -116,7 +144,7 @@ export const PROJECTS = [
         },
     },
     {
-        id: 'p7', n: '07', theme: 'wiki',
+        id: 'p9', n: '09', theme: 'wiki',
         chips: { en: ['UI/UX', 'Competition'], ar: ['UI/UX', 'مسابقة'] },
         url: 'https://www.figma.com/proto/PzD6Wcc2sbsnxttANUyABM/CSIT-Project?node-id=33-382&p=f&t=eLSFOh6CJA3QyLi9-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2120',
         en: {
@@ -129,7 +157,7 @@ export const PROJECTS = [
         },
     },
     {
-        id: 'p8', n: '08', theme: 'old',
+        id: 'p10', n: '10', theme: 'old',
         chips: { en: ['HTML', 'CSS'], ar: ['HTML', 'CSS'] },
         url: 'https://alshehri-portfolio.netlify.app/',
         en: {
@@ -143,84 +171,126 @@ export const PROJECTS = [
     },
 ];
 
+/* `win: true` goes on the front row of the Trophy Hall; everything
+   else is a certificate along its side walls. */
 export const AWARDS = [
     {
-        id: 'a1', block: 'gold_block', lead: true,
+        id: 'a1', block: 'gold_block', win: true,
+        en: { t: '1st Place — Cloud & Infrastructure, Venture X 26', s: 'Team Lead · Future Technology Club, King Saud University · 2026' },
+        ar: { t: 'المركز الأول — البنية التحتية والحوسبة السحابية، Venture X 26', s: 'قائد الفريق · نادي تقنية المستقبل بجامعة الملك سعود · 2026' },
+    },
+    {
+        id: 'a2', block: 'gold_block', win: true,
+        en: { t: '1st Place — Financial Solutions, Sakanthon 26', s: 'Team Lead · 350+ teams · Sakan Foundation · 2026' },
+        ar: { t: 'المركز الأول — الحلول التمويلية، سكنثون 26', s: 'قائد الفريق · أكثر من 350 فريقًا · مؤسسة سكن · 2026' },
+    },
+    {
+        id: 'a3', block: 'gold_block', win: true,
         en: { t: '1st Place — Programming Contest (CPC)', s: 'Computer Club · 2024' },
         ar: { t: 'المركز الأول — مسابقة البرمجة (CPC)', s: 'نادي الحاسب · 2024' },
     },
     {
-        id: 'a2', block: 'iron_block',
-        en: { t: 'Certificate of Appreciation — Co-op Training', s: 'Saudi Arabia Railways (SAR)' },
-        ar: { t: 'شهادة شكر وتقدير — التدريب التعاوني', s: 'الخطوط الحديدية السعودية (سار)' },
+        id: 'a4', block: 'emerald_block',
+        en: { t: 'Fundamentals of Accelerated Computing with CUDA C++', s: 'NVIDIA · Final assessment 100/100' },
+        ar: { t: 'Fundamentals of Accelerated Computing with CUDA C++', s: 'NVIDIA · التقييم النهائي 100/100' },
     },
     {
-        id: 'a3', block: 'lapis_block',
+        id: 'a5', block: 'emerald_block',
+        en: { t: 'Fundamentals of Accelerated Computing with CUDA Python', s: 'NVIDIA' },
+        ar: { t: 'Fundamentals of Accelerated Computing with CUDA Python', s: 'NVIDIA' },
+    },
+    {
+        id: 'a6', block: 'emerald_block',
+        en: { t: 'The Art of Compressing LLMs: Pruning, Distillation, and Quantization Demystified', s: 'NVIDIA' },
+        ar: { t: 'The Art of Compressing LLMs: Pruning, Distillation, and Quantization Demystified', s: 'NVIDIA' },
+    },
+    {
+        id: 'a7', block: 'diamond_block',
+        en: { t: 'SQL for BigQuery & Cloud SQL', s: 'Google Cloud' },
+        ar: { t: 'SQL for BigQuery & Cloud SQL', s: 'Google Cloud' },
+    },
+    {
+        id: 'a8', block: 'lapis_block',
         en: { t: 'Foundations: Data, Data, Everywhere', s: 'Google' },
         ar: { t: 'Foundations: Data, Data, Everywhere', s: 'Google' },
     },
     {
-        id: 'a4', block: 'emerald_block',
+        id: 'a9', block: 'lapis_block',
         en: { t: 'Python for Data Analysis: Pandas & NumPy', s: 'Coursera' },
         ar: { t: 'Python for Data Analysis: Pandas & NumPy', s: 'Coursera' },
     },
     {
-        id: 'a5', block: 'diamond_block',
-        en: { t: 'SQL for BigQuery & Cloud SQL', s: 'Google Cloud' },
-        ar: { t: 'SQL for BigQuery & Cloud SQL', s: 'Google Cloud' },
+        id: 'a10', block: 'iron_block',
+        en: { t: 'Certificate of Appreciation — Co-op Training', s: 'Saudi Arabia Railways (SAR)' },
+        ar: { t: 'شهادة شكر وتقدير — التدريب التعاوني', s: 'الخطوط الحديدية السعودية (سار)' },
     },
+];
+
+/* Newest first. Each entry is a board in the Rail Yard (`id` is its
+   hotspot) and a card in the inventory. */
+export const EXPERIENCE = [
+    { id: 'nextera', icon: 'diamond_block', org: 'path.org0', role: 'path.r0', date: 'path.d0', tag: 'path.now', bullets: ['path.b0a', 'path.b0b'] },
+    { id: 'sar', icon: 'rail', org: 'path.org1', role: 'path.r1', date: 'path.d1', tag: 'path.past', bullets: ['path.b1', 'path.b2', 'path.b3', 'path.b4'] },
 ];
 
 export const SKILLS = [
     {
-        id: 's1', block: 'blue', key: 'about.front',
-        v: 'React · JavaScript · HTML · CSS',
+        id: 's1', block: 'blue', key: 'about.web',
+        v: 'React · Laravel · C# · .NET',
     },
     {
-        id: 's2', block: 'red', key: 'about.back',
-        v: 'Laravel · PHP · Python · SQL',
+        id: 's2', block: 'red', key: 'about.ai',
+        v: 'Python · PyTorch · NLP · SQL',
     },
     {
         id: 's3', block: 'yellow', key: 'about.tools',
-        v: 'Git · GitHub · Figma',
+        v: 'Git · GitHub Actions · Power BI · Figma',
     },
 ];
 
 /* ============================================================
    STRINGS
-   `*` keys are the original site's copy, unchanged.
-   `ui.*` keys are new — the game chrome the old site never had.
+   `ui.*` keys are the game chrome; everything else is content.
    ============================================================ */
 export const T = {
     en: {
         'hero.title': 'Abdullah Alshehri',
-        'hero.role': 'Developer',
-        'hero.status': 'Available for work',
-        'hero.bio': 'I build web applications with React and Laravel. I spent my co-op at Saudi Arabia Railways building internal tools and dashboards for train operations, and I hold a BSc in Computer Science from Jubail Industrial College.',
+        'hero.role': 'Software Engineer',
+        'hero.status': 'Now: Software Engineer at NextEra',
+        'hero.bio': 'Software Engineer at NextEra, the joint venture between Aramco Digital and LTIMindtree, since October 2026. I build software and applied AI, and I led my teams to first place at both Venture X and Sakanthon. Computer Science graduate of Jubail Industrial College.',
 
         'about.label': 'About',
         'about.lead': 'I turn business requirements into software people actually use.',
-        'about.p1': 'Most of my work sits where the frontend meets real operational data — forms people fill in every day, workflows that have to be right, and dashboards someone actually makes decisions from.',
-        'about.p2': 'React and Laravel are my daily tools; Python and SQL are where I go when the problem is data.',
-        'about.front': 'Frontend', 'about.back': 'Backend', 'about.tools': 'Tools',
+        'about.p1': 'I like working on the whole problem rather than one layer of it — the app people use every day, the workflows that have to be right behind it, and the model or pipeline that makes it worth using at all.',
+        'about.p2': 'React and Laravel for product work; Python when the problem is data or a model — a Swin Transformer V2 that grades retinal scans, and an Arabic layer that routes each request to the cheapest path still able to answer it well.',
+        'about.p3': "I've led teams to first place twice — at Venture X 2026, and at Sakanthon 2026 against 350+ teams — setting the technical direction and coordinating the work from idea to final pitch.",
+        'about.web': 'Web', 'about.ai': 'AI & Data', 'about.tools': 'Tools',
 
         'work.label': 'Selected work',
         'work.title': "Things I've built",
-        'work.featured': 'Featured',
+        'work.featured': 'Selected',
+        'work.earlier': 'More work',
 
         'path.label': 'Experience',
         'path.title': "Where I've been",
+        'path.now': 'Current role',
+        'path.past': 'Previous training',
+        'path.org0': 'NextEra (Aramco Digital & LTIMindtree)',
+        'path.r0': 'Software Engineer',
+        'path.d0': 'Oct 2026 — Present',
+        'path.b0a': 'On the Government & Giga-Projects delivery portfolio, serving public-sector and Vision 2030 giga-project clients',
+        'path.b0b': 'Completed a 65-day intensive graduate engineering program in C#/.NET, cloud computing and generative AI',
         'path.org1': 'Saudi Arabia Railways (SAR)',
         'path.r1': 'Co-op Trainee',
         'path.d1': 'Jan 2026 — May 2026',
-        'path.b1': 'Built a full-stack web app for tracking train trips, wagons and cargo',
-        'path.b2': 'Created data entry forms and automated daily operational workflows',
-        'path.b3': 'Designed KPI dashboards for monitoring operational performance',
+        'path.b1': 'Built a 9-page Power BI dashboard tracking fleet assets across sites, using DAX on daily Excel exports',
+        'path.b2': 'Built a train operations web app with React and Laravel to track trips, wagons and cargo',
+        'path.b3': 'Created data entry forms and automated daily operational workflows',
         'path.b4': 'Turned business requirements into shipped features with the team',
         'path.o2': 'BSc Computer Science',
         'path.col': 'Jubail Industrial College',
         'path.d2': '2021 — 2026',
-        'path.loc': 'Abha, Saudi Arabia',
+        'path.loc': 'Saudi Arabia',
         'path.awards': 'Achievements & certificates',
 
         'contact.label': 'Contact',
@@ -268,39 +338,49 @@ export const T = {
         'ui.resume': 'Download resume',
         'ui.back': 'Back to spawn',
         'ui.skip': 'Read as a normal page',
+        'ui.region': 'KSA',
         'ui.education': 'Education',
         'ui.stack': 'Stack',
         'ui.reduced': 'Reduced-motion mode: use the hotbar to travel.',
     },
     ar: {
         'hero.title': 'عبدالله الشهري',
-        'hero.role': 'مطوّر',
-        'hero.status': 'متاح للعمل',
-        'hero.bio': 'أبني تطبيقات ويب باستخدام React و Laravel. قضيت تدريبي التعاوني في الخطوط الحديدية السعودية (سار) في بناء أدوات ولوحات مؤشرات داخلية لعمليات القطارات، وأحمل بكالوريوس علوم الحاسب من الكلية الصناعية بالجبيل.',
+        'hero.role': 'مهندس برمجيات',
+        'hero.status': 'حاليًا: مهندس برمجيات في NextEra',
+        'hero.bio': 'مهندس برمجيات في NextEra، المشروع المشترك بين أرامكو الرقمية و LTIMindtree، منذ أكتوبر 2026. أبني البرمجيات وحلول الذكاء الاصطناعي التطبيقية، وقدت فريقي إلى المركز الأول في Venture X وفي سكنثون. خريج علوم حاسب من الكلية الصناعية بالجبيل.',
 
         'about.label': 'نبذة',
         'about.lead': 'أحوّل متطلبات العمل إلى برمجيات يستخدمها الناس فعلًا.',
-        'about.p1': 'معظم عملي يقع عند التقاء الواجهة الأمامية ببيانات التشغيل الحقيقية — نماذج يعبّئها الموظفون كل يوم، وإجراءات لا تحتمل الخطأ، ولوحات مؤشرات يُبنى عليها قرار فعلي.',
-        'about.p2': 'React و Laravel أدواتي اليومية، وأتّجه إلى Python و SQL حين تكون المشكلة في البيانات.',
-        'about.front': 'الواجهة', 'about.back': 'الخلفية', 'about.tools': 'الأدوات',
+        'about.p1': 'أفضّل العمل على المشكلة كاملة لا على طبقة واحدة منها: التطبيق الذي يستخدمه الناس كل يوم، والإجراءات التي لا تحتمل الخطأ خلفه، والنموذج الذي يجعل استخدامه ذا قيمة فعلية.',
+        'about.p2': 'React و Laravel لبناء المنتج، و Python حين تكون المشكلة في البيانات أو في النماذج: نموذج Swin Transformer V2 يصنّف صور الشبكية، وطبقة عربية توجّه كل طلب إلى المسار الأقل تكلفة دون التفريط في جودة الإجابة.',
+        'about.p3': 'قدت فريقين إلى المركز الأول: في Venture X 2026، وفي سكنثون 2026 الذي تنافس فيه أكثر من 350 فريقًا — أحدد التوجّه التقني وأنسّق العمل من الفكرة حتى العرض النهائي.',
+        'about.web': 'الويب', 'about.ai': 'الذكاء والبيانات', 'about.tools': 'الأدوات',
 
         'work.label': 'أعمال مختارة',
         'work.title': 'أشياء بنيتها',
-        'work.featured': 'مميّز',
+        'work.featured': 'مختار',
+        'work.earlier': 'أعمال أخرى',
 
         'path.label': 'الخبرة',
-        'path.title': 'أين كنت',
+        'path.title': 'محطّاتي',
+        'path.now': 'الوظيفة الحالية',
+        'path.past': 'تدريب سابق',
+        'path.org0': 'NextEra (أرامكو الرقمية و LTIMindtree)',
+        'path.r0': 'مهندس برمجيات',
+        'path.d0': 'أكتوبر 2026 — الآن',
+        'path.b0a': 'ضمن محفظة مشاريع الحكومة والمشاريع العملاقة، التي تخدم جهات القطاع العام ومشاريع رؤية 2030 العملاقة',
+        'path.b0b': 'أنهيت برنامجًا هندسيًا مكثّفًا للخريجين مدته 65 يومًا في C#/.NET والحوسبة السحابية والذكاء الاصطناعي التوليدي',
         'path.org1': 'الخطوط الحديدية السعودية (سار)',
         'path.r1': 'متدرّب تعاوني',
         'path.d1': 'يناير 2026 — مايو 2026',
-        'path.b1': 'بنيت تطبيق ويب متكامل لتتبّع رحلات القطارات والعربات والشحنات',
-        'path.b2': 'أنشأت نماذج إدخال بيانات وأتمتة لإجراءات التشغيل اليومية',
-        'path.b3': 'صمّمت لوحات مؤشرات أداء لمتابعة الأداء التشغيلي',
+        'path.b1': 'بنيت داشبورد Power BI من 9 صفحات لتتبّع أصول الأسطول في مختلف المواقع، باستخدام DAX على ملفات Excel تُصدَّر يوميًا',
+        'path.b2': 'بنيت تطبيق ويب لعمليات القطارات باستخدام React و Laravel لتتبّع الرحلات والعربات والشحنات',
+        'path.b3': 'أنشأت نماذج إدخال البيانات وأتمتت إجراءات التشغيل اليومية',
         'path.b4': 'حوّلت متطلبات العمل إلى مزايا جاهزة بالعمل مع الفريق',
         'path.o2': 'بكالوريوس علوم الحاسب',
         'path.col': 'الكلية الصناعية بالجبيل',
         'path.d2': '2021 — 2026',
-        'path.loc': 'أبها، السعودية',
+        'path.loc': 'السعودية',
         'path.awards': 'الإنجازات والشهادات',
 
         'contact.label': 'تواصل',
@@ -346,6 +426,7 @@ export const T = {
         'ui.resume': 'تحميل السيرة الذاتية',
         'ui.back': 'العودة للبداية',
         'ui.skip': 'اقرأ الموقع كصفحة عادية',
+        'ui.region': 'السعودية',
         'ui.education': 'التعليم',
         'ui.stack': 'الأدوات',
         'ui.reduced': 'وضع تقليل الحركة: استخدم الشريط السفلي للتنقّل.',

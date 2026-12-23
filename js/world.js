@@ -21,7 +21,7 @@
               Contact Portal (south, +z)
    ============================================================ */
 
-import { PROJECTS, AWARDS, SKILLS, AREAS } from './content.js';
+import { PROJECTS, AWARDS, EXPERIENCE, SKILLS, AREAS } from './content.js';
 
 export class World {
     constructor() {
@@ -187,7 +187,7 @@ function spawnPlaza(w) {
     w.panel(0, 3.4, -9 + OFF, FACE.south, 8.4, (t) => ([
         { t: t('hero.status'), size: 40, color: '#9BE88C' },
         { t: t('ui.hint'), size: 34, color: '#FFFFFF' },
-    ]));
+    ]), { maxH: 2.7 });
     w.spot('welcome', 'sign', 0, 3, -9);
 
     /* Four direction posts on the rim. Each faces *inward*, so it is
@@ -213,16 +213,20 @@ function spawnPlaza(w) {
 function roads(w) {
     w.decal(-2, -34, 1, -10, 'path');     // north, to the rail yard
     w.decal(-2, 10, 1, 30, 'path');       // south, to the trophies
-    w.decal(10, -2, 62, 1, 'path');       // east, through the village
+    w.decal(10, -2, 75, 1, 'path');       // east, through the village
     w.decal(-62, -2, -10, 1, 'path');     // west, to the workshop
     w.decal(-2, 50, 1, 63, 'path');       // south again, out to the portal
 }
 
 /* ============================================================
-   RAIL YARD — the SAR co-op, told as a station.
+   RAIL YARD — experience, newest first: you walk under the NextEra
+   gate (the current job) to reach the SAR station (the co-op).
    ============================================================ */
 function railYard(w) {
     const TRACK_Z = -46;
+    const [now, coop] = EXPERIENCE;
+
+    currentJobGate(w, now);
 
     // ballast and track, running the width of the map
     w.decal(-40, TRACK_Z - 1, 40, TRACK_Z + 1, 'rail');
@@ -266,11 +270,13 @@ function railYard(w) {
        ducking under a roof. */
     w.signpost(-2, 2, -33, 0, 13, 4, 'spruce_planks');
     w.panel(-2, 3.9, -33 + OFF, FACE.south, 12.4, (t) => ([
-        { t: t('path.org1'), size: 52, color: '#FFE9A8' },
-        { t: t('path.r1') + '  ·  ' + t('path.d1'), size: 38, color: '#CFE6FF' },
+        { t: t(coop.tag), size: 30, color: '#D9C7A6' },
+        { t: t(coop.org), size: 46, color: '#FFE9A8' },
+        { t: t(coop.role), size: 38, color: '#CFE6FF' },
+        { t: t(coop.date), size: 34, color: '#CFE6FF' },
         { t: t('ui.interact').toUpperCase() + '  [E]', size: 30, color: '#9BE88C' },
     ]), { maxH: 4.4 });
-    w.spot('sar', 'sign', -2, 3, -33);
+    w.spot(coop.id, 'sign', -2, 3, -33);
 
     // ---- Jubail Industrial College, east of the yard ----
     const cx = 26, cz = -40;
@@ -295,6 +301,37 @@ function railYard(w) {
     // area marker seen from the road
     w.panel(0, 8.6, -30, FACE.north, 7,
         (t) => ([{ t: t('area.path'), size: 56, color: '#FFF4CF' }]), { billboard: true, glow: true });
+}
+
+/* NextEra — a glass-and-iron gate across the road. The beam sits high
+   enough to walk under and low enough to read on the way in. */
+function currentJobGate(w, job) {
+    const z = -27;
+    for (const x0 of [-8, 5]) {
+        w.box(x0, 0, z - 1, x0 + 2, 0, z + 1, 'smooth_stone');
+        w.box(x0, 1, z - 1, x0 + 2, 9, z + 1, 'iron_block');
+        w.box(x0 + 1, 1, z + 1, x0 + 1, 8, z + 1, 'cyan');       // lit seam
+        w.box(x0, 10, z - 1, x0 + 2, 10, z + 1, 'diamond_block');
+        w.set(x0 + 1, 11, z, 'sea_lantern');
+        w.lamp(x0 + 1, 8, z + 1, 0xbfe6ff, 1.2);
+    }
+    w.box(-5, 5, z, 4, 8, z, 'blue');
+    w.box(-5, 9, z, 4, 9, z, 'iron_block');
+
+    w.panel(-0.5, 7, z + OFF, FACE.south, 9.6, (t) => ([
+        { t: t(job.tag), size: 32, color: '#9BE88C' },
+        { t: t(job.org), size: 44, color: '#FFE9A8' },
+        { t: t(job.role), size: 40, color: '#FFFFFF' },
+        { t: t(job.date), size: 34, color: '#CFE6FF' },
+    ]), { maxH: 3.8 });
+    w.spot(job.id, 'sign', -0.5, 5, z);
+
+    // a reading stand at eye level, beside the road
+    w.set(3, 0, z + 3, 'iron_block');
+    w.set(3, 1, z + 3, 'diamond_block');
+    w.panel(3, 1.5, z + 3 + OFF, FACE.south, 0.96,
+        (t) => ([{ t: t('ui.interact').toUpperCase() + ' [E]', size: 96, color: '#FFFFFF' }]));
+    w.spot(job.id, 'sign', 3, 1, z + 3);
 }
 
 /* a three-wide locomotive and two wagons sitting on the track */
@@ -333,11 +370,11 @@ function train(w, x0, tz) {
 }
 
 /* ============================================================
-   PROJECT VILLAGE — one plot per project, four each side of the
-   road. Every plot has a chest you open to read the project.
+   PROJECT VILLAGE — one plot per project, five each side of the
+   road, selected work nearest spawn. Every plot has a chest you open to read the project.
    ============================================================ */
 function projectVillage(w) {
-    const XS = [20, 33, 46, 59];
+    const XS = [19, 32, 45, 58, 71];
 
     PROJECTS.forEach((p, i) => {
         const x = XS[i >> 1];
@@ -384,6 +421,40 @@ function plot(w, p, cx, cz, north) {
    read at a glance from the road: you should be able to guess which
    project a plot is before you open the chest. */
 const THEMES = {
+    /* Harf — one intake, three routes of rising cost */
+    router: {
+        pad: 'smooth_stone',
+        build(w, x, z) {
+            w.box(x - 1, 1, z + 2, x + 1, 3, z + 3, 'quartz');       // intake
+            w.set(x, 4, z + 2, 'sea_lantern');
+            w.lamp(x, 4, z + 2, 0xbfe6ff, 1);
+            w.box(x - 4, 1, z, x + 4, 1, z, 'gold_block');           // the split
+            w.box(x, 1, z, x, 1, z + 1, 'gold_block');
+            [['emerald_block', 3], ['yellow', 6], ['redstone_block', 9]].forEach(([b, h], i) => {
+                const px = x - 4 + i * 4;
+                w.box(px - 1, 1, z - 4, px + 1, h, z - 2, b);
+                w.set(px, 1, z - 1, 'gold_block');
+                w.set(px, h + 1, z - 3, 'glowstone');
+                w.lamp(px, h + 1, z - 3, 0xffce87, .8);
+            });
+        },
+    },
+    /* Lughati — a speech bubble, mid-sentence */
+    speech: {
+        pad: 'quartz',
+        build(w, x, z) {
+            w.box(x - 5, 4, z, x + 5, 9, z, 'white');
+            w.box(x - 4, 3, z, x + 4, 10, z, 'white');
+            w.box(x - 3, 2, z, x - 1, 2, z, 'white');                // tail
+            w.box(x - 3, 1, z, x - 3, 1, z, 'white');
+            for (const s of [-1, 1])                                 // three dots, both sides
+                ['blue', 'red', 'orange'].forEach((b, i) =>
+                    w.box(x - 3 + i * 3, 6, z + s, x - 3 + i * 3, 7, z + s, b));
+            w.box(x + 2, 1, z - 2, x + 4, 1, z + 2, 'bookshelf');
+            w.lamp(x, 7, z + 2, 0xffe2b0, 1.2);
+            w.lamp(x, 7, z - 2, 0xffe2b0, 1.2);
+        },
+    },
     /* SAR train app — signal box in iron and stone */
     rail: {
         pad: 'gravel',
@@ -551,10 +622,10 @@ function workshop(w) {
     SKILLS.forEach((s, i) => {
         const px = cx - 6 + i * 6;
         const pz = cz - 6;
-        w.box(px - 1, 1, pz, px, 4, pz + 1, s.block);
+        w.box(px - 2, 1, pz, px + 1, 4, pz + 1, s.block);
         w.set(px - 1, 5, pz, 'glowstone');
         w.lamp(px - 1, 5, pz, 0xffce87, .8);
-        w.panel(px - .5, 3.2, pz + 1 + OFF, FACE.south, 5,
+        w.panel(px - .5, 3.2, pz + 1 + OFF, FACE.south, 3.8,
             (t) => ([
                 { t: t(s.key), size: 44, color: '#FFF4CF' },
                 { t: s.v, size: 30, color: '#DCE8F2' },
@@ -603,19 +674,27 @@ function trophyHall(w) {
     w.lamp(0, 5, cz + 1, 0xfff0c8, 2);
     w.beacon = { x: 0.5, z: cz + 1.5, y: 5 };
 
-    // five pedestals across the hall
-    AWARDS.forEach((a, i) => {
-        const x = -8 + i * 4;
-        const z = cz - 5;
+    const pedestal = (a, x, z, rotY, width, opts) => {
         w.box(x - 1, 1, z - 1, x + 1, 1, z + 1, 'smooth_stone');
         w.set(x, 2, z, 'quartz');
         w.set(x, 3, z, a.block);
-        w.lamp(x, 4, z, a.lead ? 0xffd76a : 0xbfd4e6, a.lead ? 1.1 : .6);
-        w.panel(x, 5.1, z, FACE.north, 4.2, (t, lang) => ([
-            { t: a[lang].t, size: 30, color: a.lead ? '#FFE08A' : '#FFFFFF' },
-            { t: a[lang].s, size: 24, color: '#C6D6E4' },
-        ]), { billboard: true });
+        w.lamp(x, 4, z, a.win ? 0xffd76a : 0xbfd4e6, a.win ? 1.1 : .6);
+        w.panel(x, 5.1, z, rotY, width, (t, lang) => ([
+            { t: a[lang].t, size: 34, color: a.win ? '#FFE08A' : '#FFFFFF' },
+            { t: a[lang].s, size: 27, color: '#C6D6E4' },
+        ]), opts);
         w.spot(a.id, 'award', x, 3, z);
+    };
+
+    /* First places stand in a row facing the door. You enter heading
+       south, so +x is on your left — hence the first one goes there. */
+    AWARDS.filter(a => a.win).forEach((a, i) =>
+        pedestal(a, 4 - i * 4, cz - 5, FACE.north, 3.8, { billboard: true, glow: true }));
+
+    // certificates line the side walls, facing into the hall
+    AWARDS.filter(a => !a.win).forEach((a, i) => {
+        const left = i < 4;
+        pedestal(a, left ? 10 : -10, cz - 6 + (left ? i : i - 4) * 4, left ? FACE.west : FACE.east, 3.7, { glow: true });
     });
 
     w.panel(0, 8.6, cz - 12, FACE.north, 7,
@@ -665,8 +744,8 @@ function scenery(w) {
     const spots = [
         [-24, 16], [-30, 24], [-18, 26], [-34, -14], [-24, -20], [-44, 14],
         [22, 26], [30, 22], [16, 30], [44, 26], [56, 24], [34, -26], [50, -22],
-        [-52, -4], [-50, 12], [18, -26], [-14, 20], [12, 22], [-12, -22], [8, -26],
-        [62, 8], [64, -12], [-58, 20], [-46, -26], [26, 34], [-26, 34],
+        [-52, -4], [-50, 12], [18, -26], [-14, 20], [12, 22], [-12, -22], [15, -22],
+        [52, 32], [66, -26], [-58, 20], [-46, -26], [26, 34], [-26, 34],
     ];
     spots.forEach(([x, z], i) => w.tree(x, z, i % 4 === 0));
 
@@ -682,7 +761,7 @@ function scenery(w) {
     /* Lanterns line the roads, set well back from the edge. They used to
        sit two blocks off the path and kept cropping up in front of the
        signs you were walking towards. */
-    const clearOfSigns = (x, z) => !(Math.abs(x) < 9 && z < -28 && z > -38);
+    const clearOfSigns = (x, z) => !(Math.abs(x) < 9 && z < -20 && z > -38);
     for (let z = -24; z <= 36; z += 14) {
         if (Math.abs(z) < 14) continue;
         if (clearOfSigns(5, z)) w.lantern(5, z, 3);
